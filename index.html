@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#eef1f8">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c0f1e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="英文單字">
+<link rel="manifest" href="data:application/octet-stream;base64,eyJiYWNrZ3JvdW5kX2NvbG9yIjoiI2VlZjFmOCIsImRpc3BsYXkiOiJzdGFuZGFsb25lIiwiaWNvbnMiOlt7InB1cnBvc2UiOiJhbnkiLCJzaXplcyI6IjE5MngxOTIiLCJzcmMiOiJpY29uLTE5Mi5wbmciLCJ0eXBlIjoiaW1hZ2UvcG5nIn0seyJwdXJwb3NlIjoiYW55Iiwic2l6ZXMiOiI1MTJ4NTEyIiwic3JjIjoiaWNvbi01MTIucG5nIiwidHlwZSI6ImltYWdlL3BuZyJ9XSwibGFuZyI6InpoLUhhbnQiLCJuYW1lIjoi6LaF6auY6aC76Iux5paH5Zau5a2XIOKAlCDnv7vniYzjg7vmuKzpqZciLCJvcmllbnRhdGlvbiI6InBvcnRyYWl0Iiwic2NvcGUiOiIuLiIsInNob3J0X25hbWUiOiLoi7Hmlofllq7lrZciLCJzdGFydF91cmwiOiIuLiIsInRoZW1lX2NvbG9yIjoiIzRmNDZlNSJ9">
+<link rel="apple-touch-icon" href="data:image/png;base64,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hO/WGNc5b59PO97OlVHlIt6J8IIK5acvu8W/oqsj4z8EnCsCGWMrVjk++qRQ3/994hD6T4dGo79MsUvPPe8WZA1O2hg/cnCuCEwdnrNhm7dmcQ4wU4nBI0cZ94rA1Jm4kf/COXKJsiSxxzbH8ay6S12Btib1wjn/1d7g2GhYVbX7lzBu35G9/VtCLPeKwuA4OM+Kplr9xowoccxfqMzM4xo2xse1d/YN8SwWEWqVOcXI3UpizwhMhTVRlwpMvg0pCk1jr7/cz7mMyJVrgjqMjGPZQ4k8IzAVnFEfOzaniGt87TjhO/tF7NtnJsw1w/Gwkb8boR7IFGVjPHxXvy5e4C0jO8eyILnHFaWHYXGIttA3ysJmO8dlGsZYkG+pAGNs6zecpniYjGHb+EgSzwhMhSgTIJVvLWBRCddh17xy2+at8T2n2yiGxSHgc7qoU+nDsS71TVhV64h5UFNQaH3hVQ/PFWMRGDMt4l8R2HMl+P3dN5L87/bum8nzSMJ55baiEuvlS/eu0eq7ybVk1G6XXnjV89pLAwP9kV9f+0jG937oyuJ4aoMgjNlQ/mHjyD91uMEk4n0MEUUcPDo7eNd8lJbZ3j4w66ndOZWLlOwciyyzLKelqMT6+NasN3+d9+MX3SYqgxkyckgSW8/9jMBm7t9rFC1HvLuedfHMAesaMv7w/kj47t3I2U6/16tl8N38npkpbXvSue1JZ0JbKhYDQuZfEfjVvwJXe3W45WuI+zZrz4wIl4iDQe2zT3V+XpQpGBBHwybeYYN/dxAT/wgUcc/yx0Oj8S4Yi2J8XNPxW0uddMeh2KXVa3lvQeBc0MWjle9mOMbYqlrH/XuQkeHwwQP63JkYDrP9vxjs7RHrCU8RpTsO/hWBZzt9/X1J3Fl2t7FR3pvh7MSC1k/+duujP48luRmaxt56c/BYW+J/Xz6d0h0H/z5Fl+OUyfhHcmojDx4Y+etfEu/D69XeeG2g8R8m2KFMSGscbo+8uIZrRWAoqLU16/zxOtqq+v1ce5bKaiXi+mFNY+//dmTvngHO1YqTnT/j/9EPbrbzrYEVRFrj4F8ReOqkT/cHuHq92oljXHuW6M8dbG9Rn3nqxocfjMa8SWLCxfP+X74++PxzfT1XTDDPmEza8miv0dtgVooiVVQp1UvsFVWK22PJzrFkOS2BgKZ6tb6bod6e4MVz/lMnfVfNMPeMCHEAyUxncyHNEAeQEAeQEAeQEAeQEAeQEAeQEAeQEAeQEAeQEAeQEAeQEAeQEAeQEAeQEAeQEAeQEAeQEAeQEAeQEAeQEAeQEAeQEAeQEAeQEAeQEAeQEAeQEAeQEAeQEAeQEAeQEAeQEAeQEAeQEAeQEAeQEAeQEAeQEAeQEAeQEAeQEAeQEAeQEAeQEAeQEAeQEAeQEAeQEAeQEAeQEAeQEAeQEAeQEAeQEAeQEAeQEAeQEAeQEAeQEAeQEAeQ/gfFPUA6WE5zUgAAAABJRU5ErkJggg==">
+<link rel="icon" href="data:,">
+<title>超高頻英文單字 — 翻牌・測驗</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef1f8; --bg2:#e3e8f6; --surface:#ffffff; --surface2:#f3f5fb;
+  --ink:#13182e; --muted:#5b647e; --line:#dde2ef;
+  --accent:#4f46e5; --accent2:#7c3aed; --accent-ink:#fff;
+  --amber:#f59e0b; --green:#0e9f6e; --red:#e5484d; --gold:#fff7e0;
+  --shadow:0 18px 40px rgba(30,35,80,.14); --radius:22px;
+  --bottom-padding:0px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0c0f1e; --bg2:#12162b; --surface:#171b32; --surface2:#1e2342;
+    --ink:#eef0ff; --muted:#a3aac7; --line:#2a3052;
+    --accent:#818cf8; --accent2:#a78bfa; --accent-ink:#12142b;
+    --gold:#2b2410; --shadow:0 18px 40px rgba(0,0,0,.45);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Manrope","Noto Sans TC",system-ui,sans-serif;background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);color:var(--ink);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));-webkit-tap-highlight-color:transparent}
+button,[role="button"],input,select{min-height:44px}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 56px}
+.hero{padding:10px 2px 18px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--bg);font-size:12px;font-weight:800;letter-spacing:.08em;padding:7px 12px;border-radius:999px}
+.hero-badge i{width:7px;height:7px;background:#34d399;border-radius:50%;display:block}
+h1{font-size:clamp(32px,7vw,52px);line-height:.95;letter-spacing:-.04em;margin:14px 0 10px;font-weight:900}
+h1 span{color:var(--accent)}
+.hero p{margin:0;color:var(--muted);font-size:16px;line-height:1.7;max-width:620px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 16px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 12px;text-align:center}
+.stat b{font-size:24px;display:block;line-height:1}
+.stat span{font-size:12px;color:var(--muted);font-weight:700}
+.tabs{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px;gap:4px;position:sticky;top:10px;z-index:20;box-shadow:0 6px 20px rgba(20,25,60,.08)}
+.tab{flex:1;border:0;background:transparent;color:var(--muted);font-weight:800;font-size:15px;border-radius:999px;cursor:pointer;padding:10px 6px}
+.tab.active{background:var(--ink);color:var(--bg)}
+.panel{display:none;margin-top:18px}
+.panel.active{display:block}
+.progress-row{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:800;color:var(--muted);margin-bottom:8px}
+.progress{height:9px;background:var(--line);border-radius:999px;overflow:hidden}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));width:0%;transition:width .35s}
+.card-scene{perspective:1400px;margin:16px 0 14px}
+.flashcard{position:relative;width:100%;min-height:380px;cursor:pointer;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.7,.3,1)}
+.flashcard.flipped{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:28px;padding:28px 24px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.face.front{background:var(--ink);color:#fff;box-shadow:var(--shadow)}
+.face.front::after{content:"";position:absolute;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(129,140,248,.55),transparent 65%);right:-80px;top:-80px;pointer-events:none}
+.face.back{background:var(--surface);border:1px solid var(--line);transform:rotateY(180deg);box-shadow:var(--shadow);visibility:hidden;pointer-events:none;transition:visibility 0s .3s}
+.flashcard.flipped .face.back{visibility:visible;pointer-events:auto;transition-delay:0s}
+.flashcard.flipped .face.front{visibility:hidden;pointer-events:none;transition:visibility 0s .3s}
+.pos{display:inline-flex;align-self:flex-start;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.18);padding:6px 10px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.face.back .pos{background:var(--surface2);color:var(--accent);border-color:var(--line)}
+.word{font-size:clamp(44px,11vw,72px);font-weight:900;letter-spacing:-.05em;line-height:1;margin:18px 0 6px;position:relative;z-index:1}
+.phonetic{font-size:18px;opacity:.75;font-weight:600}
+.hint{font-size:13px;opacity:.65;font-weight:700}
+.meaning{font-size:30px;font-weight:900;line-height:1.25;margin:12px 0 8px}
+.example{margin-top:16px;background:var(--surface2);border-radius:16px;padding:16px;line-height:1.65}
+.example b{font-size:16px;display:block;margin-bottom:4px}
+.example span{color:var(--muted);font-size:14px}
+.controls{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:11px 16px;font-weight:800;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);min-width:118px}
+.btn.icon{width:48px;height:48px;padding:0;border-radius:50%}
+.actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:10px}
+.btn.know{background:#e6f7ef;color:#067647;border-color:#bfe9d4}
+.btn.dunno{background:#fff1f1;color:#b42318;border-color:#ffd1d1}
+@media (prefers-color-scheme: dark){.btn.know{background:#123528;color:#6ee7b7;border-color:#1f5c44}.btn.dunno{background:#3a1a1e;color:#fda4af;border-color:#5c272d}}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;font-weight:800;font-size:13px;cursor:pointer;color:var(--muted)}
+.chip.on{background:var(--gold);color:var(--ink);border-color:var(--amber)}
+/* Quiz */
+.quiz-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px 20px;box-shadow:var(--shadow)}
+.quiz-q{font-size:13px;font-weight:900;letter-spacing:.08em;color:var(--accent);text-transform:uppercase}
+.quiz-word{font-size:clamp(36px,9vw,54px);font-weight:900;letter-spacing:-.03em;margin:10px 0 4px}
+.quiz-sub{color:var(--muted);margin-bottom:18px;line-height:1.6}
+.options{display:grid;gap:10px}
+.opt{width:100%;text-align:left;border:2px solid var(--line);background:var(--surface2);border-radius:16px;padding:15px 16px;font-size:16px;font-weight:700;cursor:pointer;color:var(--ink)}
+.opt.correct{border-color:var(--green);background:#e6f7ef;color:#065f46}
+.opt.wrong{border-color:var(--red);background:#fff1f1;color:#7a271a}
+@media (prefers-color-scheme: dark){.opt.correct{background:#123528;color:#a7f3d0}.opt.wrong{background:#3a1a1e;color:#fecdd3}}
+.feedback{margin-top:14px;padding:14px 16px;border-radius:14px;background:var(--surface2);line-height:1.6;font-size:14px;display:none}
+.feedback.show{display:block}
+.scorebar{display:flex;gap:10px;margin-bottom:14px}
+.score-pill{flex:1;text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px}
+.score-pill b{font-size:20px;display:block}.score-pill span{font-size:12px;color:var(--muted);font-weight:700}
+.result{text-align:center;padding:28px 10px}
+.result .big{font-size:56px;font-weight:900}
+.result p{color:var(--muted);line-height:1.7}
+/* List */
+.search{width:100%;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:13px 18px;font-size:16px;color:var(--ink);margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px}
+.item{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;cursor:pointer;text-align:left;width:100%;color:var(--ink)}
+.item:active{transform:scale(.98)}
+.item b{font-size:20px;display:block;letter-spacing:-.02em}
+.item .ph{font-size:12px;color:var(--muted)}
+.item .zh{margin-top:8px;font-weight:700;font-size:14px}
+.item .tag{font-size:11px;font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:.05em}
+.tip{margin-top:18px;background:var(--surface);border:1px dashed var(--line);border-radius:16px;padding:14px 16px;color:var(--muted);font-size:13px;line-height:1.7}
+.foot{margin-top:22px;text-align:center;color:var(--muted);font-size:12px;line-height:1.7}
+.speak{border:0;background:rgba(255,255,255,.16);color:#fff;width:48px;height:48px;border-radius:50%;font-size:20px;cursor:pointer;position:relative;z-index:2}
+.face.back .speak{background:var(--surface2);color:var(--ink);border:1px solid var(--line)}
+.hero-link{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-weight:800;font-size:14px;color:var(--accent);text-decoration:none;border-bottom:2px solid var(--accent);padding-bottom:2px}
+/* Install / Add to Home Screen */
+.install{margin-top:26px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px;box-shadow:var(--shadow);scroll-margin-top:84px}
+.install h2{margin:0 0 6px;font-size:22px;letter-spacing:-.02em}
+.install .sub{margin:0 0 16px;color:var(--muted);line-height:1.7;font-size:14px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:step}
+.steps li{display:flex;gap:12px;align-items:flex-start;line-height:1.65;font-size:15px}
+.steps .n{flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-weight:900;font-size:14px;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.steps b{font-weight:900}
+.share-ic{display:inline-flex;vertical-align:-4px;width:26px;height:26px;border-radius:7px;background:var(--surface2);border:1px solid var(--line);align-items:center;justify-content:center;color:var(--accent)}
+.install .done{margin-top:16px;background:var(--gold);border:1px solid var(--amber);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.65}
+.install .alt{margin-top:12px;color:var(--muted);font-size:13px;line-height:1.7}
+.installed-note{display:none;margin-top:16px;background:#e6f7ef;border:1px solid #bfe9d4;color:#067647;border-radius:14px;padding:12px 14px;font-size:14px;font-weight:700;line-height:1.6}
+@media (prefers-color-scheme: dark){.installed-note{background:#123528;border-color:#1f5c44;color:#6ee7b7}}
+@media(max-width:520px){.flashcard{min-height:400px}.actions{grid-template-columns:1fr 1fr}.actions .btn:last-child{grid-column:span 2}.stats{gap:8px}.stat b{font-size:20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-badge"><i></i> 無聊時滑一下就好</div>
+    <h1>超高頻<br>英文單字<span>.</span></h1>
+    <p>日常英文裡最常出現、最值得先記熟的一組字。先翻牌猜意思，再用測驗確認自己真的記住了 — 一次不用多，滑個 5 分鐘就很有感。</p>
+    <div class="stats">
+      <div class="stat"><b id="statTotal">88</b><span>收錄單字</span></div>
+      <div class="stat"><b id="statKnown">0</b><span>已標記會了</span></div>
+      <div class="stat"><b id="statStreak">0</b><span>測驗連對</span></div>
+    </div>
+    <a class="hero-link" href="#install">📲 加到 iPhone 主畫面，像 App 一樣開 →</a>
+  </header>
+
+  <nav class="tabs" aria-label="模式切換">
+    <button class="tab active" data-tab="cards">🃏 翻牌</button>
+    <button class="tab" data-tab="quiz">✦ 測驗</button>
+    <button class="tab" data-tab="list">☰ 單字表</button>
+  </nav>
+
+  <!-- CARDS -->
+  <section class="panel active" id="panel-cards">
+    <div class="progress-row"><span id="cardCounter">第 1 / 88 張</span><span id="cardPct">0% 看過</span></div>
+    <div class="progress"><i id="cardBar"></i></div>
+
+    <div class="card-scene">
+      <div class="flashcard" id="flashcard" role="button" tabindex="0" aria-label="點一下翻牌">
+        <div class="face front">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;position:relative;z-index:2">
+            <span class="pos" id="fPos">verb</span>
+            <button class="speak" id="speakFront" aria-label="播放發音">🔊</button>
+          </div>
+          <div>
+            <div class="word" id="fWord">achieve</div>
+            <div class="phonetic" id="fPhon">/əˈtʃiːv/</div>
+          </div>
+          <div class="hint">👆 點卡片翻面，看中文和例句</div>
+        </div>
+        <div class="face back">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start">
+            <span class="pos" id="bPos">verb</span>
+            <span style="font-size:12px;font-weight:800;color:var(--muted)">點卡片翻回正面可聽發音</span>
+          </div>
+          <div>
+            <div class="meaning" id="bMeaning">達成；實現</div>
+            <div style="color:var(--muted);font-weight:700" id="bWordSmall">achieve</div>
+            <div class="example"><b id="bExEn"></b><span id="bExZh"></span></div>
+          </div>
+          <div class="hint" style="color:var(--muted)">再點一次翻回正面</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="btn" id="prevBtn">← 上一張</button>
+      <button class="btn primary" id="flipBtn">翻牌</button>
+      <button class="btn" id="nextBtn">下一張 →</button>
+    </div>
+    <div class="actions">
+      <button class="btn dunno" id="dunnoBtn">還不熟</button>
+      <button class="btn" id="shuffleBtn">🔀 隨機洗牌</button>
+      <button class="btn know" id="knowBtn">✓ 這個我會</button>
+    </div>
+    <div class="toolbar" id="filterBar">
+      <button class="chip on" data-filter="all">全部</button>
+      <button class="chip" data-filter="unknown">只看還不熟</button>
+      <button class="chip" data-filter="known">只看已會</button>
+    </div>
+    <div class="tip">小訣竅：先自己在心裡猜中文，再翻牌對答案，記得最牢。鍵盤也可以用 ← → 切換、空白鍵翻牌。</div>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="panel" id="panel-quiz">
+    <div class="scorebar">
+      <div class="score-pill"><b id="qScore">0</b><span>答對</span></div>
+      <div class="score-pill"><b id="qTotal">0 / 10</b><span>進度</span></div>
+      <div class="score-pill"><b id="qStreak">0 🔥</b><span>連對</span></div>
+    </div>
+    <div class="quiz-card" id="quizBox"></div>
+  </section>
+
+  <!-- LIST -->
+  <section class="panel" id="panel-list">
+    <input class="search" id="searchInput" type="search" placeholder="搜尋單字或中文，例如 achieve 或 達成…" aria-label="搜尋單字">
+    <div class="grid" id="wordGrid"></div>
+    <p class="foot" id="listCount"></p>
+  </section>
+
+  <!-- INSTALL -->
+  <section class="install" id="install">
+    <h2>📲 加到 iPhone 主畫面</h2>
+    <p class="sub">加好之後，桌面會多一個「英文單字」圖示，點開就是全螢幕、沒有瀏覽器網址列，用起來跟 App 一樣。「加入主畫面」這個選項不在網頁裡面，它藏在 Safari 的分享選單裡，照下面 4 步做：</p>
+    <ol class="steps">
+      <li><span class="n">1</span><div><b>先用 Safari 開啟這個網頁。</b>如果你現在是在 Muse App 裡面打開的，先點畫面上的「⋯」或分享，選「在 Safari 中開啟」——一定要在 Safari 裡，下面的選項才會出現。</div></li>
+      <li><span class="n">2</span><div><b>點 Safari 下方中間的「分享」按鈕</b> <span class="share-ic" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M7 8l5-5 5 5"/><path d="M5 13v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7"/></svg></span>，就是一個方框、上面有一個往上箭頭的圖示。</div></li>
+      <li><span class="n">3</span><div><b>在跳出來的選單往下滑，點「加入主畫面」。</b>它通常在選單比較下面的位置，沒看到就再往下滑一點。</div></li>
+      <li><span class="n">4</span><div><b>確認名稱，點右上角「加入」。</b>名字用預設的「英文單字」就好，也可以改成你喜歡的。</div></li>
+    </ol>
+    <div class="done">✅ 完成後回桌面點新圖示打開，就是全螢幕模式了。你標記「會了／還不熟」的進度會存在這支手機的瀏覽器裡，關掉重開都還在。</div>
+    <div class="installed-note" id="installedNote">🎉 你現在就是從主畫面圖示打開的，已經是全螢幕 App 模式，不用再設定了。</div>
+    <p class="alt">用 Android 的話：在 Chrome 開啟這個網頁，點右上角「⋮」選單，選「安裝應用程式」或「加入主畫面」，效果一樣。</p>
+  </section>
+
+  <p class="foot">例句為日常常見用法，發音使用你裝置內建的英文語音。</p>
+</div>
+
+<script>
+var WORDS=[
+{w:"achieve",p:"verb",ph:"/əˈtʃiːv/",zh:"達成；實現",en:"You can achieve anything if you work hard.",ez:"只要努力，你什麼都能達成。"},
+{w:"actually",p:"adverb",ph:"/ˈæktʃuəli/",zh:"實際上；其實",en:"Actually, I don't like coffee very much.",ez:"其實，我不太喜歡咖啡。"},
+{w:"advice",p:"noun",ph:"/ədˈvaɪs/",zh:"建議；忠告",en:"Thanks for your advice. It really helped.",ez:"謝謝你的建議，真的很有幫助。"},
+{w:"affect",p:"verb",ph:"/əˈfekt/",zh:"影響",en:"The weather can affect your mood.",ez:"天氣會影響你的心情。"},
+{w:"allow",p:"verb",ph:"/əˈlaʊ/",zh:"允許；讓",en:"Please allow me to help you.",ez:"請讓我來幫你。"},
+{w:"already",p:"adverb",ph:"/ɔːlˈredi/",zh:"已經",en:"I have already finished my homework.",ez:"我已經寫完功課了。"},
+{w:"although",p:"conj.",ph:"/ɔːlˈðoʊ/",zh:"雖然；儘管",en:"Although it rained, we still went out.",ez:"雖然下雨，我們還是出門了。"},
+{w:"amazing",p:"adj.",ph:"/əˈmeɪzɪŋ/",zh:"令人驚奇的；太棒了",en:"That was an amazing performance!",ez:"那場表演太精彩了！"},
+{w:"amount",p:"noun",ph:"/əˈmaʊnt/",zh:"數量；總額",en:"A large amount of money was spent.",ez:"花了一大筆錢。"},
+{w:"appear",p:"verb",ph:"/əˈpɪr/",zh:"出現；看起來",en:"A rainbow appeared after the rain.",ez:"雨後出現了一道彩虹。"},
+{w:"approach",p:"noun / verb",ph:"/əˈproʊtʃ/",zh:"方法；接近",en:"We need a new approach to this problem.",ez:"我們需要用新方法處理這個問題。"},
+{w:"available",p:"adj.",ph:"/əˈveɪləbl/",zh:"可用的；有空的",en:"Is this seat available?",ez:"這個位子有人坐嗎？"},
+{w:"avoid",p:"verb",ph:"/əˈvɔɪd/",zh:"避免；避開",en:"Try to avoid making the same mistake.",ez:"盡量避免犯同樣的錯。"},
+{w:"believe",p:"verb",ph:"/bɪˈliːv/",zh:"相信",en:"I believe you can do it.",ez:"我相信你可以做到。"},
+{w:"benefit",p:"noun",ph:"/ˈbenɪfɪt/",zh:"好處；益處",en:"Exercise has many benefits.",ez:"運動有很多好處。"},
+{w:"challenge",p:"noun",ph:"/ˈtʃælɪndʒ/",zh:"挑戰",en:"Learning a language is a big challenge.",ez:"學語言是一大挑戰。"},
+{w:"chance",p:"noun",ph:"/tʃæns/",zh:"機會；可能性",en:"Give me a chance to explain.",ez:"給我一個解釋的機會。"},
+{w:"choice",p:"noun",ph:"/tʃɔɪs/",zh:"選擇",en:"You have no choice but to wait.",ez:"你別無選擇，只能等。"},
+{w:"common",p:"adj.",ph:"/ˈkɑːmən/",zh:"常見的；普通的",en:"This is a common problem.",ez:"這是個常見的問題。"},
+{w:"compare",p:"verb",ph:"/kəmˈper/",zh:"比較",en:"Don't compare yourself with others.",ez:"不要拿自己跟別人比較。"},
+{w:"complete",p:"adj. / verb",ph:"/kəmˈpliːt/",zh:"完整的；完成",en:"Please complete the form.",ez:"請填完這張表格。"},
+{w:"consider",p:"verb",ph:"/kənˈsɪdər/",zh:"考慮；認為",en:"Please consider my suggestion.",ez:"請考慮一下我的建議。"},
+{w:"continue",p:"verb",ph:"/kənˈtɪnjuː/",zh:"繼續",en:"Let's continue tomorrow.",ez:"我們明天再繼續吧。"},
+{w:"create",p:"verb",ph:"/kriˈeɪt/",zh:"創造；建立",en:"She likes to create new recipes.",ez:"她喜歡創作新食譜。"},
+{w:"culture",p:"noun",ph:"/ˈkʌltʃər/",zh:"文化",en:"Taiwan has a rich food culture.",ez:"台灣有豐富的飲食文化。"},
+{w:"decide",p:"verb",ph:"/dɪˈsaɪd/",zh:"決定",en:"I can't decide what to eat.",ez:"我決定不了要吃什麼。"},
+{w:"develop",p:"verb",ph:"/dɪˈveləp/",zh:"發展；培養",en:"Reading helps you develop new ideas.",ez:"閱讀能幫助你發展新想法。"},
+{w:"difference",p:"noun",ph:"/ˈdɪfrəns/",zh:"差別；不同",en:"What's the difference between them?",ez:"它們之間有什麼差別？"},
+{w:"difficult",p:"adj.",ph:"/ˈdɪfɪkəlt/",zh:"困難的",en:"This question is too difficult.",ez:"這題太難了。"},
+{w:"discover",p:"verb",ph:"/dɪˈskʌvər/",zh:"發現",en:"We discovered a great little café.",ez:"我們發現了一間很棒的小咖啡店。"},
+{w:"education",p:"noun",ph:"/ˌedʒuˈkeɪʃn/",zh:"教育",en:"Education changes lives.",ez:"教育能改變人生。"},
+{w:"effort",p:"noun",ph:"/ˈefərt/",zh:"努力；功夫",en:"It takes effort to stay healthy.",ez:"保持健康需要花功夫。"},
+{w:"either",p:"adv. / pron.",ph:"/ˈiːðər/",zh:"也（否定）；任一",en:"I don't like it either.",ez:"我也不喜歡。"},
+{w:"enough",p:"adj. / adv.",ph:"/ɪˈnʌf/",zh:"足夠的；夠了",en:"We have enough time.",ez:"我們時間夠。"},
+{w:"environment",p:"noun",ph:"/ɪnˈvaɪrənmənt/",zh:"環境",en:"We must protect the environment.",ez:"我們必須保護環境。"},
+{w:"especially",p:"adverb",ph:"/ɪˈspeʃəli/",zh:"特別是；尤其",en:"I love fruit, especially mangoes.",ez:"我愛水果，尤其是芒果。"},
+{w:"example",p:"noun",ph:"/ɪɡˈzæmpl/",zh:"例子；榜樣",en:"Can you give me an example?",ez:"你可以舉個例子嗎？"},
+{w:"experience",p:"noun",ph:"/ɪkˈspɪriəns/",zh:"經驗；經歷",en:"It was an unforgettable experience.",ez:"那是一次難忘的經歷。"},
+{w:"explain",p:"verb",ph:"/ɪkˈspleɪn/",zh:"解釋；說明",en:"Can you explain it again?",ez:"你可以再解釋一次嗎？"},
+{w:"familiar",p:"adj.",ph:"/fəˈmɪliər/",zh:"熟悉的",en:"This song sounds familiar.",ez:"這首歌聽起來很耳熟。"},
+{w:"finally",p:"adverb",ph:"/ˈfaɪnəli/",zh:"終於；最後",en:"We finally arrived home.",ez:"我們終於到家了。"},
+{w:"focus",p:"verb / noun",ph:"/ˈfoʊkəs/",zh:"專注；焦點",en:"Focus on one thing at a time.",ez:"一次專注做一件事。"},
+{w:"foreign",p:"adj.",ph:"/ˈfɔːrən/",zh:"外國的",en:"She speaks three foreign languages.",ez:"她會說三種外語。"},
+{w:"forget",p:"verb",ph:"/fərˈɡet/",zh:"忘記",en:"Don't forget your umbrella.",ez:"別忘了帶傘。"},
+{w:"future",p:"noun",ph:"/ˈfjuːtʃər/",zh:"未來",en:"No one knows the future.",ez:"沒有人知道未來會怎樣。"},
+{w:"however",p:"adverb",ph:"/haʊˈevər/",zh:"然而；不過",en:"It's expensive. However, it's worth it.",ez:"它很貴，不過很值得。"},
+{w:"imagine",p:"verb",ph:"/ɪˈmædʒɪn/",zh:"想像",en:"Imagine living by the sea.",ez:"想像一下住在海邊的生活。"},
+{w:"important",p:"adj.",ph:"/ɪmˈpɔːrtnt/",zh:"重要的",en:"Sleep is very important.",ez:"睡眠非常重要。"},
+{w:"improve",p:"verb",ph:"/ɪmˈpruːv/",zh:"改善；進步",en:"Practice helps you improve.",ez:"練習能幫助你進步。"},
+{w:"include",p:"verb",ph:"/ɪnˈkluːd/",zh:"包括；包含",en:"The price includes breakfast.",ez:"價格包含早餐。"},
+{w:"increase",p:"verb",ph:"/ɪnˈkriːs/",zh:"增加；提高",en:"Prices keep increasing.",ez:"物價一直上漲。"},
+{w:"instead",p:"adverb",ph:"/ɪnˈsted/",zh:"反而；代替",en:"Let's walk instead of driving.",ez:"我們走路吧，不要開車。"},
+{w:"knowledge",p:"noun",ph:"/ˈnɑːlɪdʒ/",zh:"知識",en:"Knowledge is power.",ez:"知識就是力量。"},
+{w:"local",p:"adj.",ph:"/ˈloʊkl/",zh:"當地的；本地的",en:"Try the local food when you travel.",ez:"旅遊時要嚐嚐當地美食。"},
+{w:"manage",p:"verb",ph:"/ˈmænɪdʒ/",zh:"管理；設法做到",en:"She managed to finish on time.",ez:"她設法準時完成了。"},
+{w:"matter",p:"noun / verb",ph:"/ˈmætər/",zh:"事情；要緊",en:"It doesn't matter.",ez:"沒關係，不要緊。"},
+{w:"meaning",p:"noun",ph:"/ˈmiːnɪŋ/",zh:"意思；意義",en:"What's the meaning of this word?",ez:"這個字是什麼意思？"},
+{w:"mention",p:"verb",ph:"/ˈmenʃn/",zh:"提到；說起",en:"Don't mention it.",ez:"不客氣。（別提了）"},
+{w:"moment",p:"noun",ph:"/ˈmoʊmənt/",zh:"時刻；片刻",en:"Wait a moment, please.",ez:"請等一下。"},
+{w:"necessary",p:"adj.",ph:"/ˈnesəseri/",zh:"必要的",en:"Is it really necessary?",ez:"這真的有必要嗎？"},
+{w:"notice",p:"verb",ph:"/ˈnoʊtɪs/",zh:"注意到",en:"Did you notice the change?",ez:"你有注意到這個變化嗎？"},
+{w:"opinion",p:"noun",ph:"/əˈpɪnjən/",zh:"意見；看法",en:"In my opinion, it's a good idea.",ez:"以我的看法，這是個好主意。"},
+{w:"opportunity",p:"noun",ph:"/ˌɑːpərˈtuːnəti/",zh:"機會",en:"Don't miss this opportunity.",ez:"不要錯過這個機會。"},
+{w:"perhaps",p:"adverb",ph:"/pərˈhæps/",zh:"也許；可能",en:"Perhaps we should ask for help.",ez:"也許我們應該求助。"},
+{w:"popular",p:"adj.",ph:"/ˈpɑːpjələr/",zh:"受歡迎的；流行的",en:"This song is very popular now.",ez:"這首歌現在很流行。"},
+{w:"practice",p:"noun / verb",ph:"/ˈpræktɪs/",zh:"練習；實踐",en:"Practice makes perfect.",ez:"熟能生巧。"},
+{w:"probably",p:"adverb",ph:"/ˈprɑːbəbli/",zh:"很可能；大概",en:"It will probably rain today.",ez:"今天很可能會下雨。"},
+{w:"provide",p:"verb",ph:"/prəˈvaɪd/",zh:"提供",en:"The hotel provides free Wi-Fi.",ez:"這間飯店提供免費 Wi-Fi。"},
+{w:"purpose",p:"noun",ph:"/ˈpɜːrpəs/",zh:"目的；用途",en:"What's the purpose of this meeting?",ez:"這場會議的目的是什麼？"},
+{w:"quality",p:"noun",ph:"/ˈkwɑːləti/",zh:"品質；質量",en:"Quality is more important than price.",ez:"品質比價格更重要。"},
+{w:"realize",p:"verb",ph:"/ˈriːəlaɪz/",zh:"意識到；察覺",en:"I didn't realize it was so late.",ez:"我沒意識到已經這麼晚了。"},
+{w:"receive",p:"verb",ph:"/rɪˈsiːv/",zh:"收到；接收",en:"Did you receive my message?",ez:"你有收到我的訊息嗎？"},
+{w:"recent",p:"adj.",ph:"/ˈriːsnt/",zh:"最近的",en:"In recent years, things have changed.",ez:"這幾年，事情變了很多。"},
+{w:"remember",p:"verb",ph:"/rɪˈmembər/",zh:"記得；記住",en:"Remember to lock the door.",ez:"記得鎖門。"},
+{w:"require",p:"verb",ph:"/rɪˈkwaɪər/",zh:"需要；要求",en:"This job requires patience.",ez:"這份工作需要耐心。"},
+{w:"similar",p:"adj.",ph:"/ˈsɪmələr/",zh:"相似的",en:"Our ideas are very similar.",ez:"我們的想法很相似。"},
+{w:"solution",p:"noun",ph:"/səˈluːʃn/",zh:"解決方法",en:"Every problem has a solution.",ez:"每個問題都有解決方法。"},
+{w:"success",p:"noun",ph:"/səkˈses/",zh:"成功",en:"Success takes time.",ez:"成功需要時間。"},
+{w:"suggest",p:"verb",ph:"/səˈdʒest/",zh:"建議；提議",en:"I suggest we leave early.",ez:"我建議我們早點出發。"},
+{w:"support",p:"verb / noun",ph:"/səˈpɔːrt/",zh:"支持；支援",en:"Thank you for your support.",ez:"謝謝你的支持。"},
+{w:"technology",p:"noun",ph:"/tekˈnɑːlədʒi/",zh:"科技；技術",en:"Technology makes life easier.",ez:"科技讓生活更方便。"},
+{w:"therefore",p:"adverb",ph:"/ˈðerfɔːr/",zh:"因此；所以",en:"He was busy, therefore he was late.",ez:"他很忙，因此遲到了。"},
+{w:"though",p:"conj.",ph:"/ðoʊ/",zh:"雖然；儘管",en:"Even though I'm tired, I'll finish it.",ez:"雖然我很累，我還是會做完。"},
+{w:"through",p:"prep.",ph:"/θruː/",zh:"穿過；透過",en:"We walked through the park.",ez:"我們穿過公園。"},
+{w:"together",p:"adverb",ph:"/təˈɡeðər/",zh:"一起；共同",en:"Let's work together.",ez:"我們一起合作吧。"},
+{w:"traditional",p:"adj.",ph:"/trəˈdɪʃənl/",zh:"傳統的",en:"We ate traditional Taiwanese food.",ez:"我們吃了傳統台灣料理。"},
+{w:"whether",p:"conj.",ph:"/ˈweðər/",zh:"是否",en:"I don't know whether to go.",ez:"我不知道要不要去。"},
+{w:"wonder",p:"verb",ph:"/ˈwʌndər/",zh:"想知道；好奇",en:"I wonder why he left early.",ez:"我好奇他為什麼提早離開。"}
+];
+
+var order = WORDS.map(function(_,i){return i;});
+var idx = 0, flipped=false, seen=new Set(), known=new Set(), unknown=new Set();
+var filterMode="all";
+
+/* 進度持久化：會了／還不熟／看過的標記存進這台裝置的瀏覽器，關掉重開還在 */
+var STORE_KEY="vocabProgressV1";
+function saveProgress(){
+  try{
+    localStorage.setItem(STORE_KEY, JSON.stringify({
+      known:Array.from(known), unknown:Array.from(unknown), seen:Array.from(seen)
+    }));
+  }catch(e){}
+}
+function loadProgress(){
+  try{
+    var raw=localStorage.getItem(STORE_KEY);
+    if(!raw) return;
+    var d=JSON.parse(raw);
+    [ ["known",known], ["unknown",unknown], ["seen",seen] ].forEach(function(pair){
+      (d[pair[0]]||[]).forEach(function(i){ if(typeof i==="number" && i>=0 && i<WORDS.length) pair[1].add(i); });
+    });
+  }catch(e){}
+}
+loadProgress();
+
+function $(id){return document.getElementById(id);}
+function speak(word){
+  try{
+    if(!window.speechSynthesis) return;
+    speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(word);
+    u.lang="en-US"; u.rate=0.88;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+function currentList(){
+  if(filterMode==="known") return order.filter(function(i){return known.has(i);});
+  if(filterMode==="unknown") return order.filter(function(i){return unknown.has(i);});
+  return order;
+}
+function renderCard(){
+  var list=currentList();
+  if(list.length===0){
+    $("fWord").textContent="—"; $("fPhon").textContent="這個分類還沒有單字"; $("fPos").textContent="empty";
+    $("bMeaning").textContent="先去全部模式標記幾個字吧"; $("bWordSmall").textContent=""; $("bExEn").textContent=""; $("bExZh").textContent="";
+    $("cardCounter").textContent="沒有卡片"; return;
+  }
+  if(idx>=list.length) idx=0; if(idx<0) idx=list.length-1;
+  var w=WORDS[list[idx]];
+  var isNew=!seen.has(list[idx]);
+  seen.add(list[idx]);
+  if(isNew) saveProgress();
+  $("fWord").textContent=w.w; $("fPhon").textContent=w.ph; $("fPos").textContent=w.p;
+  $("bPos").textContent=w.p; $("bMeaning").textContent=w.zh; $("bWordSmall").textContent=w.w+"  "+w.ph;
+  $("bExEn").textContent=w.en; $("bExZh").textContent=w.ez;
+  $("cardCounter").textContent="第 "+(idx+1)+" / "+list.length+" 張";
+  var pct=Math.round(seen.size/WORDS.length*100);
+  $("cardBar").style.width=pct+"%"; $("cardPct").textContent=pct+"% 看過";
+  $("statKnown").textContent=known.size; $("statTotal").textContent=WORDS.length;
+}
+function setFlip(v){ flipped=v; $("flashcard").classList.toggle("flipped",v); }
+$("flashcard").addEventListener("click",function(e){ if(e.target.closest(".speak")) return; setFlip(!flipped); });
+$("flashcard").addEventListener("keydown",function(e){ if(e.key===" "||e.key==="Enter"){e.preventDefault(); setFlip(!flipped);} });
+$("flipBtn").addEventListener("click",function(){ setFlip(!flipped); });
+$("speakFront").addEventListener("click",function(e){e.stopPropagation(); var l=currentList(); if(l.length) speak(WORDS[l[idx]].w);});
+$("nextBtn").addEventListener("click",function(){ setFlip(false); setTimeout(function(){ idx++; renderCard(); }, flipped?120:0); });
+$("prevBtn").addEventListener("click",function(){ setFlip(false); idx--; renderCard(); });
+$("shuffleBtn").addEventListener("click",function(){
+  for(var i=order.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=order[i]; order[i]=order[j]; order[j]=t; }
+  idx=0; setFlip(false); renderCard();
+});
+$("knowBtn").addEventListener("click",function(){ var l=currentList(); if(!l.length) return; known.add(l[idx]); unknown.delete(l[idx]); saveProgress(); $("statKnown").textContent=known.size; idx++; setFlip(false); renderCard(); });
+$("dunnoBtn").addEventListener("click",function(){ var l=currentList(); if(!l.length) return; unknown.add(l[idx]); known.delete(l[idx]); saveProgress(); idx++; setFlip(false); renderCard(); });
+document.querySelectorAll("#filterBar .chip").forEach(function(c){
+  c.addEventListener("click",function(){
+    document.querySelectorAll("#filterBar .chip").forEach(function(x){x.classList.remove("on");});
+    c.classList.add("on"); filterMode=c.dataset.filter; idx=0; setFlip(false); renderCard();
+  });
+});
+document.addEventListener("keydown",function(e){
+  if(!$("panel-cards").classList.contains("active")) return;
+  if(e.key==="ArrowRight") $("nextBtn").click();
+  if(e.key==="ArrowLeft") $("prevBtn").click();
+});
+
+/* Tabs */
+document.querySelectorAll(".tab").forEach(function(t){
+  t.addEventListener("click",function(){
+    document.querySelectorAll(".tab").forEach(function(x){x.classList.remove("active");});
+    document.querySelectorAll(".panel").forEach(function(x){x.classList.remove("active");});
+    t.classList.add("active"); $("panel-"+t.dataset.tab).classList.add("active");
+    if(t.dataset.tab==="quiz" && !quiz.started) startQuiz();
+  });
+});
+
+/* Quiz */
+var quiz={started:false, q:0, score:0, streak:0, best:0, items:[], locked:false, zhToEn:false};
+function shuffleArr(a){ for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t;} return a; }
+function startQuiz(){
+  quiz.started=true; quiz.q=0; quiz.score=0; quiz.streak=0; quiz.locked=false;
+  var pool=shuffleArr(WORDS.slice());
+  quiz.items=pool.slice(0,10).map(function(w,i){
+    var zhMode = i%2===0;
+    var others=shuffleArr(WORDS.filter(function(x){return x!==w;})).slice(0,3);
+    var opts=shuffleArr([w].concat(others));
+    return {w:w, zhMode:zhMode, opts:opts};
+  });
+  updateQuizBar(); renderQuizQ();
+}
+function updateQuizBar(){
+  $("qScore").textContent=quiz.score; $("qTotal").textContent=Math.min(quiz.q+1,10)+" / 10"; $("qStreak").textContent=quiz.streak+" 🔥"; $("statStreak").textContent=quiz.best;
+}
+function renderQuizQ(){
+  if(quiz.q>=quiz.items.length){ renderQuizResult(); return; }
+  quiz.locked=false; updateQuizBar();
+  var item=quiz.items[quiz.q], w=item.w;
+  var qWord = item.zhMode ? w.w : w.zh;
+  var qSub = item.zhMode ? (w.p+" · "+w.ph+" — 這個字的中文意思是什麼？") : "上面是中文，下面哪個英文單字才是它？";
+  var html='<div class="quiz-q">Question '+(quiz.q+1)+' / 10 · '+(item.zhMode?"看英文選中文":"看中文選英文")+'</div>'
+    +'<div class="quiz-word">'+qWord+'</div><div class="quiz-sub">'+qSub+'</div><div class="options">';
+  item.opts.forEach(function(o,i){
+    var label=item.zhMode? o.zh : o.w;
+    html+='<button class="opt" data-i="'+i+'">'+String.fromCharCode(65+i)+'. &nbsp;'+label+'</button>';
+  });
+  html+='</div><div class="feedback" id="qFb"></div><div style="margin-top:14px;display:flex;gap:10px"><button class="btn primary" id="qSpeak" style="flex:1">🔊 聽發音</button><button class="btn" id="qNext" style="flex:1;display:none">下一題 →</button></div>';
+  $("quizBox").innerHTML=html;
+  $("qSpeak").addEventListener("click",function(){ speak(w.w); });
+  $("quizBox").querySelectorAll(".opt").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      if(quiz.locked) return; quiz.locked=true;
+      var chosen=item.opts[parseInt(btn.dataset.i,10)];
+      var correct = chosen===w;
+      $("quizBox").querySelectorAll(".opt").forEach(function(b){
+        var o=item.opts[parseInt(b.dataset.i,10)];
+        if(o===w) b.classList.add("correct"); else if(b===btn) b.classList.add("wrong");
+        b.disabled=true;
+      });
+      var fb=$("qFb");
+      if(correct){ quiz.score++; quiz.streak++; quiz.best=Math.max(quiz.best,quiz.streak); fb.innerHTML="✅ <b>答對了！</b> "+w.w+" = "+w.zh+"<br><span style='color:var(--muted)'>"+w.en+" — "+w.ez+"</span>"; }
+      else{ quiz.streak=0; fb.innerHTML="❌ <b>差一點！</b> 正確答案是 <b>"+(item.zhMode? w.zh : w.w)+"</b><br><span style='color:var(--muted)'>"+w.w+" · "+w.zh+" — "+w.en+"</span>"; }
+      fb.classList.add("show"); $("qNext").style.display="inline-flex"; updateQuizBar();
+    });
+  });
+  $("qNext").addEventListener("click",function(){ quiz.q++; renderQuizQ(); });
+}
+function renderQuizResult(){
+  $("qTotal").textContent="10 / 10";
+  var msg = quiz.score>=9 ? "太強了，這批字你幾乎全記住了！" : quiz.score>=7 ? "很不錯，再翻幾次牌就全熟了。" : quiz.score>=5 ? "有在進步，建議先去翻牌模式多看幾輪。" : "沒關係，先去翻牌慢慢看，測驗隨時可以再來。";
+  $("quizBox").innerHTML='<div class="result"><div class="big">'+quiz.score+' / 10</div><p>'+msg+'<br>最佳連對：'+quiz.best+' 題</p><button class="btn primary" id="qRestart">↻ 再測一次</button> <button class="btn" id="qToCards">去翻牌複習</button></div>';
+  $("qRestart").addEventListener("click",startQuiz);
+  $("qToCards").addEventListener("click",function(){ document.querySelector('[data-tab="cards"]').click(); });
+}
+
+/* List */
+function renderList(q){
+  q=(q||"").trim().toLowerCase();
+  var filtered=WORDS.filter(function(w){ return !q || w.w.toLowerCase().indexOf(q)>-1 || w.zh.indexOf(q)>-1; });
+  $("wordGrid").innerHTML=filtered.map(function(w){
+    var i=WORDS.indexOf(w);
+    return '<button class="item" data-i="'+i+'"><span class="tag">'+w.p+'</span><b>'+w.w+'</b><span class="ph">'+w.ph+'</span><div class="zh">'+w.zh+'</div></button>';
+  }).join("") || '<p style="color:var(--muted)">找不到符合的單字，換個關鍵字試試。</p>';
+  $("listCount").textContent="共 "+filtered.length+" 個單字 · 點任一個會跳去翻牌看例句";
+  $("wordGrid").querySelectorAll(".item").forEach(function(el){
+    el.addEventListener("click",function(){
+      var target=parseInt(el.dataset.i,10);
+      filterMode="all"; idx=order.indexOf(target); if(idx<0) idx=0;
+      document.querySelectorAll("#filterBar .chip").forEach(function(x){x.classList.toggle("on",x.dataset.filter==="all");});
+      setFlip(true); renderCard(); setFlip(true);
+      document.querySelector('[data-tab="cards"]').click();
+      window.scrollTo({top:0,behavior:"smooth"});
+    });
+  });
+}
+$("searchInput").addEventListener("input",function(e){ renderList(e.target.value); });
+
+/* 從主畫面圖示開啟（全螢幕 standalone 模式）時，顯示已安裝提示 */
+if(window.navigator.standalone===true || (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches)){
+  var installedNote=$("installedNote"); if(installedNote) installedNote.style.display="block";
+}
+
+renderCard(); renderList("");
+</script>
+</body>
+</html>
