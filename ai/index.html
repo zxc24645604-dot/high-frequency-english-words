@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>AI 工具模板 — 提示詞包與工作模板商店</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f5f7; --bg2:#ffffff; --ink:#12141a; --muted:#5b6472; --line:#e2e5ec;
+  --accent:#ff4d2e; --accent-ink:#fff; --violet:#5b4dff; --teal:#0a9b7a; --amber:#e8930c;
+  --chip:#eef0f6; --card:#ffffff; --soft:#fff3ef;
+  --radius:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0e1015; --bg2:#161922; --ink:#f2f3f7; --muted:#a6adbb; --line:#262b38; --chip:#1e2330; --card:#161922; --soft:#2a1a16; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Noto Sans TC",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:inherit}
+button,[role="button"],select,summary,input:not([type=checkbox]){min-height:2.25rem}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+/* top strip */
+.topbar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0}
+.brand{font-weight:900;letter-spacing:.02em;display:flex;gap:10px;align-items:center;font-size:15px}
+.brand-mark{width:34px;height:34px;border-radius:10px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:900}
+.nav{display:flex;gap:6px;flex-wrap:wrap}
+.nav a{text-decoration:none;font-size:14px;font-weight:700;padding:8px 10px;border-radius:999px}
+.nav a:hover{background:var(--chip)}
+.cartbtn{position:relative;border:1px solid var(--line);background:var(--bg2);border-radius:999px;padding:8px 14px;font-weight:800;cursor:pointer;margin-right:8px;white-space:nowrap}
+.cartcount{position:absolute;top:-6px;right:-4px;background:var(--accent);color:#fff;font-size:11px;min-width:20px;height:20px;border-radius:999px;display:grid;place-items:center;padding:0 5px}
+/* hero */
+.hero{padding:44px 0 28px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:start}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr}}
+.hero h1{font-family:"Noto Serif TC",serif;font-size:clamp(34px,6vw,58px);line-height:1.08;margin:0 0 16px;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--accent);box-decoration-break:clone}
+.lead{font-size:17px;color:var(--muted);max-width:620px;margin:0 0 20px}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{border:0;border-radius:999px;padding:12px 20px;font-weight:900;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;font-size:15px}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-dark{background:var(--ink);color:var(--bg)}
+.btn-ghost{background:var(--bg2);border:1px solid var(--line);color:var(--ink)}
+.hero-meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px;font-size:13px;color:var(--muted);font-weight:700}
+.hero-meta b{color:var(--ink);font-size:15px}
+/* prompt demo card */
+.demo{background:var(--ink);color:#f5f5f5;border-radius:20px;padding:20px;box-shadow:0 18px 40px rgba(0,0,0,.18)}
+.demo label{font-size:12px;letter-spacing:.08em;opacity:.7;font-weight:800}
+.demo-box{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:14px;font-size:14px;line-height:1.7;margin:10px 0 12px;white-space:pre-wrap}
+.demo select{width:100%;border-radius:10px;padding:10px;border:1px solid rgba(255,255,255,.2);background:#1d2029;color:#fff;font-weight:700}
+.demo .btn{width:100%;justify-content:center;margin-top:10px}
+/* sections */
+section{padding:34px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+.sec-head h2{font-size:28px;line-height:1.2;margin:0;font-family:"Noto Serif TC",serif}
+.sec-head p{margin:6px 0 0;color:var(--muted);max-width:640px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--bg2);padding:9px 14px;border-radius:999px;font-weight:800;cursor:pointer;font-size:14px}
+.chip.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.search{width:100%;max-width:360px;border:1px solid var(--line);background:var(--bg2);border-radius:999px;padding:11px 16px;font-size:15px;color:var(--ink)}
+/* free prompts */
+.prompt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:900px){.prompt-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.prompt-grid{grid-template-columns:1fr}}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;display:flex;flex-direction:column;gap:10px}
+.pcard h3{margin:0;font-size:16px}
+.tag{font-size:12px;font-weight:900;padding:4px 8px;border-radius:999px;background:var(--chip);display:inline-block;width:fit-content}
+.ptext{font-size:13.5px;color:var(--muted);background:var(--bg);border:1px dashed var(--line);border-radius:12px;padding:12px;flex:1}
+.copybtn{margin-top:auto;border:1px solid var(--line);background:var(--bg2);border-radius:999px;padding:10px;font-weight:900;cursor:pointer}
+.copybtn:active{transform:scale(.98)}
+/* shop */
+.shop-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:900px){.shop-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.shop-grid{grid-template-columns:1fr}}
+.product{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.cover{height:150px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;color:#fff}
+.cover .c-kicker{font-size:12px;font-weight:900;letter-spacing:.06em;opacity:.9}
+.cover .c-title{font-size:22px;font-weight:900;line-height:1.2}
+.c1{background:#1a2e6b}.c2{background:#7c2d12}.c3{background:#14532d}.c4{background:#4c1d95}.c5{background:#0f3a4d}.c6{background:#111827}
+.pbody{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.pbody h3{margin:0;font-size:18px}
+.pbody p{margin:0;color:var(--muted);font-size:14px}
+.includes{margin:0;padding-left:18px;font-size:13.5px;color:var(--muted)}
+.price-row{display:flex;align-items:baseline;gap:8px;margin-top:auto;padding-top:8px}
+.price{font-size:24px;font-weight:900}
+.was{color:var(--muted);text-decoration:line-through;font-size:14px}
+.save{font-size:12px;font-weight:900;color:var(--accent);background:var(--soft);padding:3px 7px;border-radius:999px}
+.addbtn{background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:12px;font-weight:900;cursor:pointer;width:100%}
+.addbtn.added{background:var(--teal);color:#fff}
+/* bundle */
+.bundle{background:var(--ink);color:#fff;border-radius:22px;padding:26px;display:grid;grid-template-columns:1.2fr .8fr;gap:20px;align-items:center}
+@media(max-width:760px){.bundle{grid-template-columns:1fr}}
+.bundle h3{margin:0 0 8px;font-size:24px}
+.bundle p{opacity:.85;margin:0}
+.bundle-price{text-align:right}
+@media(max-width:760px){.bundle-price{text-align:left}}
+.bundle-price .big{font-size:36px;font-weight:900}
+.bundle .btn{margin-top:12px}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.step-num{width:36px;height:36px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:900;margin-bottom:10px}
+.step h3{margin:0 0 6px}.step p{margin:0;color:var(--muted);font-size:14px}
+/* faq */
+.faq{border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden}
+.faq details{border-bottom:1px solid var(--line)} .faq details:last-child{border-bottom:0}
+.faq summary{cursor:pointer;padding:16px 18px;font-weight:800;list-style:none}
+.faq p{margin:0;padding:0 18px 16px;color:var(--muted);font-size:14px}
+/* cart drawer */
+.drawer{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;z-index:50}
+.drawer.open{display:block}
+.drawer-panel{position:absolute;right:0;top:0;height:100%;width:min(420px,92vw);background:var(--bg2);padding:20px;overflow:auto}
+.drawer-panel h3{margin-top:0}
+.cart-item{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.remove{border:0;background:none;color:var(--accent);font-weight:900;cursor:pointer}
+.total{display:flex;justify-content:space-between;font-weight:900;font-size:18px;padding:16px 0}
+.note{font-size:13px;color:var(--muted);background:var(--bg);border-radius:12px;padding:12px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:999px;font-weight:800;font-size:14px;z-index:80;display:none;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.toast.show{display:block}
+footer{padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap topbar-in">
+  <div class="brand"><span class="brand-mark">AI</span> 提示詞商店</div>
+  <nav class="nav" aria-label="主選單">
+    <a href="#free">免費試用</a><a href="#shop">提示詞包</a><a href="#bundle">合購優惠</a><a href="#faq">常見問題</a>
+  </nav>
+  <button class="cartbtn" id="openCart">🛒 購物清單 <span class="cartcount" id="cartCount">0</span></button>
+</div></div>
+
+<header class="hero"><div class="wrap hero-grid">
+  <div>
+    <h1>不用再從零<br>想提示詞了。<br><em>複製、貼上，<br>直接交出成果。</em></h1>
+    <p class="lead">專為上班族、小編、創作者和一人公司設計的 AI 模板與提示詞包。每一個提示詞都附使用情境、範例輸入和輸出格式，買完打開就能用，不用自己慢慢試錯。</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#free">先免費試 6 個 →</a>
+      <a class="btn btn-ghost" href="#shop">看全部提示詞包</a>
+    </div>
+    <div class="hero-meta">
+      <span><b>6 包</b><br>主題提示詞包</span>
+      <span><b>228 個</b><br>可直接套用提示詞</span>
+      <span><b>終身更新</b><br>買過的包免費更新</span>
+      <span><b>Notion + PDF</b><br>雙格式交付</span>
+    </div>
+  </div>
+  <div class="demo" aria-label="提示詞試用">
+    <label>✦ 現場試一個 — 會議紀錄整理</label>
+    <select id="demoSelect">
+      <option value="meeting">把雜亂會議紀錄變成決議清單</option>
+      <option value="mail">把口語想法寫成正式 Email</option>
+      <option value="post">把一個主題變成 5 則社群貼文</option>
+    </select>
+    <div class="demo-box" id="demoText"></div>
+    <button class="btn btn-primary" id="demoCopy">複製這個提示詞</button>
+    <p style="font-size:12px;opacity:.7;margin:10px 0 0">貼到 ChatGPT / Muse / Gemini 就能用，[括號] 換成你的內容即可。</p>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <!-- FREE -->
+  <section id="free">
+    <div class="sec-head">
+      <div><h2>免費專區 — 先好用，再決定要不要買</h2><p>下面 6 個是完整版，不是閹割版。覺得順手，付費包裡有同主題的進階版和更多變化型。</p></div>
+      <input class="search" id="searchInput" type="search" placeholder="搜尋提示詞，例如：履歷、貼文、英文…">
+    </div>
+    <div class="filters" id="freeFilters" style="margin-bottom:14px">
+      <button class="chip active" data-f="all">全部</button>
+      <button class="chip" data-f="work">工作</button>
+      <button class="chip" data-f="social">社群</button>
+      <button class="chip" data-f="learn">學習</button>
+      <button class="chip" data-f="life">生活</button>
+    </div>
+    <div class="prompt-grid" id="freeGrid"></div>
+    <p id="noResult" class="hidden" style="color:var(--muted)">找不到符合的提示詞，換個關鍵字試試。</p>
+  </section>
+
+  <!-- SHOP -->
+  <section id="shop">
+    <div class="sec-head">
+      <div><h2>提示詞包商店</h2><p>每一包都包含：提示詞原文、使用時機、範例對話、常見錯誤避坑說明。支援 ChatGPT、Muse、Gemini 通用寫法。</p></div>
+      <div class="filters" id="shopFilters">
+        <button class="chip active" data-s="all">全部</button>
+        <button class="chip" data-s="work">職場</button>
+        <button class="chip" data-s="marketing">行銷社群</button>
+        <button class="chip" data-s="create">創作</button>
+        <button class="chip" data-s="biz">創業</button>
+      </div>
+    </div>
+    <div class="shop-grid" id="shopGrid"></div>
+  </section>
+
+  <!-- BUNDLE -->
+  <section id="bundle">
+    <div class="bundle">
+      <div>
+        <h3>全部合購包 — 一次帶走 6 包，省 NT$1,570</h3>
+        <p>228 個提示詞 + 12 份 Notion 模板一次到位。之後新增的提示詞包，合購用戶用 5 折加購，不用重買整包。</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+          <span class="tag" style="background:rgba(255,255,255,.15);color:#fff">含未來更新</span>
+          <span class="tag" style="background:rgba(255,255,255,.15);color:#fff">Notion 一鍵複製</span>
+          <span class="tag" style="background:rgba(255,255,255,.15);color:#fff">PDF 離線版</span>
+        </div>
+      </div>
+      <div class="bundle-price">
+        <div style="text-decoration:line-through;opacity:.6">單買合計 NT$3,060</div>
+        <div class="big">NT$1,490</div>
+        <div style="font-size:13px;opacity:.8">平均一個提示詞不到 7 元</div>
+        <button class="btn btn-primary" data-add="bundle">加入購物清單</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW -->
+  <section>
+    <div class="sec-head"><div><h2>買完怎麼用？三步驟</h2></div></div>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><h3>加入清單，複製訂購訊息</h3><p>把想要的包加入購物清單，按「複製訂購訊息」，貼給賣家確認付款方式（LINE Pay / 轉帳 / 超商代碼，依賣家回覆為準）。</p></div>
+      <div class="step"><div class="step-num">2</div><h3>收到 Notion + PDF 連結</h3><p>付款確認後，你會收到專屬連結。Notion 版可以一鍵複製到自己的工作區，PDF 版可以離線存手機隨時查。</p></div>
+      <div class="step"><div class="step-num">3</div><h3>複製貼上，改括號就能用</h3><p>每個提示詞的 [括號] 就是你要填的地方，範例都幫你填好一遍，看一次就懂。之後更新會直接同步在 Notion 裡。</p></div>
+    </div>
+  </section>
+
+  <!-- WHO -->
+  <section>
+    <div class="sec-head"><div><h2>適合誰？</h2><p>如果你符合下面任何一項，這些包就是為你省時間用的。</p></div></div>
+    <div class="steps">
+      <div class="step"><h3>💼 上班族</h3><p>每天要寫信、做簡報、整理會議紀錄，又不想每次都叫 AI 猜你要什麼。</p></div>
+      <div class="step"><h3>📱 小編 / 創作者</h3><p>需要穩定產出貼文、短影音腳本、標題，卻常常卡在第一句想不出來。</p></div>
+      <div class="step"><h3>🚀 一人公司 / 接案者</h3><p>提案、報價、客服、行銷都要自己來，需要一套能重複用的工作流程。</p></div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="sec-head"><div><h2>常見問題</h2></div></div>
+    <div class="faq">
+      <details><summary>這些提示詞可以用在哪個 AI？</summary><p>通用寫法，ChatGPT、Muse、Gemini、Copilot 都能用。少數有平台差異的提示詞，會在該頁註明建議用法。</p></details>
+      <details><summary>買了之後怎麼收到？多久會到？</summary><p>付款確認後寄送 Notion 連結與 PDF 到你留的 Email。一般在確認後 24 小時內交付，急用請在訂購訊息備註。</p></details>
+      <details><summary>不會用 Notion 怎麼辦？</summary><p>每一包都有 PDF 版，不用 Notion 也能看。Notion 版只是方便你搜尋、複製和自己改版。</p></details>
+      <details><summary>可以退款嗎？</summary><p>數位商品交付後原則上不退款。如果檔案打不開、內容與頁面描述不符，請在 7 天內聯絡，會協助修復或退款處理。</p></details>
+      <details><summary>之後會漲價嗎？買過的人要重買嗎？</summary><p>提示詞包會持續新增，價格可能調整。已經買過該包的人，同一包的更新免費，不用重買。</p></details>
+      <details><summary>可以商用嗎？可以分享給同事嗎？</summary><p>買到的提示詞可以用在你自己的工作與商業產出。單一購買授權一人使用，團隊使用請選合購或另行詢問團購方案，不要直接轉傳檔案給未購買的人。</p></details>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <p><strong style="color:var(--ink)">提示詞商店</strong> — 買的是省下來的試錯時間，不是買一段文字。</p>
+  <p>本頁價格為台幣 NT$。付款與交付方式以賣家回覆的訂購確認為準，本頁購物清單僅幫你整理想買的項目，不會自動扣款。</p>
+</div></footer>
+
+<!-- CART -->
+<div class="drawer" id="drawer" role="dialog" aria-label="購物清單">
+  <div class="drawer-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h3>你的購物清單</h3>
+      <button class="btn btn-ghost" id="closeCart">關閉</button>
+    </div>
+    <div id="cartItems"></div>
+    <div class="total"><span>合計</span><span id="cartTotal">NT$0</span></div>
+    <div class="note">按下面按鈕會把清單整理成一段文字，你可以直接貼到 LINE / IG / Email 給賣家下單。本頁不會自動付款，也不會收集你的付款資料。</div>
+    <button class="btn btn-primary" id="copyOrder" style="width:100%;justify-content:center;margin-top:14px">複製訂購訊息</button>
+    <button class="btn btn-ghost" id="clearCart" style="width:100%;justify-content:center;margin-top:8px">清空清單</button>
+  </div>
+</div>
+<div class="toast" id="toast">已複製</div>
+
+<script>
+var DEMOS={
+  meeting:"你是一位資深專案經理。請把我貼上的會議紀錄整理成：\n1) 本次決議（條列，每點不超過 20 字）\n2) 待辦清單（負責人 / 截止日 / 交付物）\n3) 還沒決定、需要下次討論的議題\n\n規則：不要自己補不存在的資訊，不確定就標「待確認」。\n\n會議紀錄如下：\n[貼上你的會議紀錄]",
+  mail:"請幫我把下面的想法改寫成一封正式但不生硬的商業 Email。\n收件人是 [對方職稱/關係]，目的是 [希望對方做什麼]。\n語氣：禮貌、簡潔、結尾要有一句明確的下一步。\n字數控制在 180 字以內，並給我一個主旨建議。\n\n我的想法：[用口語把想說的打出來即可]",
+  post:"你是一位社群小編。主題是 [你的主題]，目標受眾是 [誰]。\n請產出 5 則不同角度的貼文：\n1) 共鳴型 2) 教學型 3) 提問互動型 4) 故事型 5) 行動呼籲型\n每則 120 字內，附 3 個 hashtag，第一句必須是勾子，不要用「大家好」開頭。"
+};
+var FREE=[
+ {cat:"work",catLabel:"工作",title:"履歷健檢員",text:"你是一位資深人資。請針對 [目標職位] 檢查我的履歷：1) 指出 5 個最弱的描述 2) 把其中 3 句改寫成「動詞＋成果＋數字」的版本 3) 列出我缺少的關鍵字。我的履歷：[貼上履歷]"},
+ {cat:"work",catLabel:"工作",title:"一頁簡報大綱",text:"我要做一份給 [對象] 看的簡報，主題是 [主題]，時間只有 [分鐘] 分鐘。請幫我排一頁一重點的大綱：每頁標題要是一句結論（不是名詞），並註明該頁要放什麼圖或數字來支撐。"},
+ {cat:"social",catLabel:"社群",title:"爆款標題產生器",text:"主題：[你的主題]。請給我 10 個標題，分別用：數字型、反常識型、痛點型、好奇缺口型、身份認同型各 2 個。每個標題 18 字內，不要標題黨到與內容不符。"},
+ {cat:"social",catLabel:"社群",title:"短影音前 3 秒腳本",text:"我要拍一支關於 [主題] 的 60 秒短影音，受眾是 [誰]。請給我 5 種開頭，前 3 秒就要說完勾子，並接著寫完 60 秒逐字稿，語氣像跟朋友聊天，不要唸稿感。"},
+ {cat:"learn",catLabel:"學習",title:"英文教練：只改最重要錯誤",text:"You are my English coach. Correct my sentence, but only fix the 3 most important mistakes. Explain each fix in Traditional Chinese with one example. Then give me a natural native version. My sentence: [貼上你的英文]"},
+ {cat:"life",catLabel:"生活",title:"冰箱剩菜變晚餐",text:"我冰箱有：[列出食材]。請幫我設計今晚一餐：主菜＋一湯或一配菜，30 分鐘內完成，步驟不超過 8 步，並標出哪些調味料可以用替代品。不要推薦我沒有的食材。"}
+];
+var PRODUCTS=[
+ {id:"p1",cat:"work",cover:"c1",kicker:"職場效率 • 35 個提示詞",title:"職場效率全包",name:"職場效率全包",desc:"Email、會議、簡報、週報、履歷，一包搞定上班族最常卡住的 5 種文件。",includes:["正式 Email 8 種情境（含催進度、婉拒、道歉）","會議紀錄 → 決議＋待辦自動整理","週報 / 月報不灌水寫法","加贈：履歷健檢＋面試模擬各 1 組"],price:490,was:690},
+ {id:"p2",cat:"marketing",cover:"c2",kicker:"社群經營 • 40 個提示詞",title:"社群小編救星包",name:"社群小編救星包",desc:"IG、Threads、FB、短影音腳本一次到位，一週內容 30 分鐘排完。",includes:["30 天貼文題材產生器","短影音腳本：勾子＋逐字稿＋字幕版","留言回覆與危機處理話術","加贈：月度內容行事曆 Notion 模板"],price:390,was:590},
+ {id:"p3",cat:"marketing",cover:"c3",kicker:"行銷文案 • 30 個提示詞",title:"行銷文案爆款包",name:"行銷文案爆款包",desc:"廣告文案、銷售頁、產品命名、促銷活動，寫出會讓人停下來看的文字。",includes:["銷售頁 9 段結構產生器","廣告標題 A/B 測試版（一次 10 組）","產品故事與品牌語氣校準","加贈：促銷活動文案檢查清單"],price:590,was:890},
+ {id:"p4",cat:"create",cover:"c4",kicker:"學習英文 • 28 個提示詞",title:"英文學習教練包",name:"英文學習教練包",desc:"把 AI 變成隨身英文家教：改寫、口說陪練、單字情境記憶，不用再買 App。",includes:["每日口說陪練（會追問、不直接給答案）","單字情境造句＋間隔複習表","商用英文信件校對教練","加贈：多益 / 日常會話分級題庫提示詞"],price:350,was:490},
+ {id:"p5",cat:"create",cover:"c5",kicker:"AI 繪圖 • 50 個提示詞",title:"AI 繪圖咒語包",name:"AI 繪圖咒語包",desc:"Midjourney / DALL·E 通用結構：主體、風格、光線、構圖拆解，不再抽卡抽到崩潰。",includes:["商品圖、頭像、海報、社群圖 4 大類","風格詞彙庫 120 個（中英對照）","負面提示詞避坑清單","加贈：同一角色連續生圖的一致性寫法"],price:450,was:690},
+ {id:"p6",cat:"biz",cover:"c6",kicker:"一人公司 • 45 個提示詞",title:"創業者一人公司包",name:"創業者一人公司包",desc:"提案、報價、合約初稿檢查、客服、財務整理，一個人也能像有團隊。",includes:["提案與報價單產生流程","客服回覆與客訴處理話術庫","合約重點風險提示（非法律意見）","加贈：接案工作流 Notion 模板 3 份"],price:790,was:990}
+];
+var cart={};
+function $(s){return document.querySelector(s)}
+function toast(msg){var t=$("#toast");t.textContent=msg;t.classList.add("show");setTimeout(function(){t.classList.remove("show")},1800)}
+function copyText(txt,msg){
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){toast(msg||"已複製，去貼上就能用")}).catch(function(){fallbackCopy(txt,msg)})}
+  else fallbackCopy(txt,msg);
+}
+function fallbackCopy(txt,msg){var ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast(msg||"已複製")}catch(e){toast("複製失敗，請長按選取文字")}document.body.removeChild(ta)}
+// demo
+function renderDemo(){ $("#demoText").textContent=DEMOS[$("#demoSelect").value]; }
+$("#demoSelect").addEventListener("change",renderDemo); renderDemo();
+$("#demoCopy").addEventListener("click",function(){copyText(DEMOS[$("#demoSelect").value],"已複製這個提示詞")});
+// free grid
+function renderFree(){
+  var q=($("#searchInput").value||"").trim().toLowerCase();
+  var f=document.querySelector("#freeFilters .chip.active").dataset.f;
+  var html="",count=0;
+  FREE.forEach(function(p){
+    if(f!=="all"&&p.cat!==f) return;
+    if(q && (p.title+p.text).toLowerCase().indexOf(q)===-1) return;
+    count++;
+    html+='<article class="pcard"><span class="tag">'+p.catLabel+' · 免費</span><h3>'+p.title+'</h3><div class="ptext">'+p.text.replace(/</g,"&lt;")+'</div><button class="copybtn" data-copy="'+encodeURIComponent(p.text)+'">複製提示詞</button></article>';
+  });
+  $("#freeGrid").innerHTML=html;
+  $("#noResult").classList.toggle("hidden",count!==0);
+  document.querySelectorAll("[data-copy]").forEach(function(b){b.addEventListener("click",function(){copyText(decodeURIComponent(b.dataset.copy))})});
+}
+$("#searchInput").addEventListener("input",renderFree);
+document.querySelectorAll("#freeFilters .chip").forEach(function(c){c.addEventListener("click",function(){document.querySelectorAll("#freeFilters .chip").forEach(function(x){x.classList.remove("active")});c.classList.add("active");renderFree()})});
+renderFree();
+// shop
+function renderShop(){
+  var f=document.querySelector("#shopFilters .chip.active").dataset.s;
+  var html="";
+  PRODUCTS.forEach(function(p){
+    if(f!=="all"&&p.cat!==f) return;
+    var inc=p.includes.map(function(i){return "<li>"+i+"</li>"}).join("");
+    var inCart=cart[p.id];
+    html+='<article class="product"><div class="cover '+p.cover+'"><span class="c-kicker">'+p.kicker+'</span><span class="c-title">'+p.title+'</span></div><div class="pbody"><h3>'+p.name+'</h3><p>'+p.desc+'</p><ul class="includes">'+inc+'</ul><div class="price-row"><span class="price">NT$'+p.price+'</span><span class="was">NT$'+p.was+'</span><span class="save">省 NT$'+(p.was-p.price)+'</span></div><button class="addbtn '+(inCart?"added":"")+'" data-add="'+p.id+'">'+(inCart?"✓ 已加入清單":"加入購物清單")+'</button></div></article>';
+  });
+  $("#shopGrid").innerHTML=html||'<p style="color:var(--muted)">這個分類目前沒有商品。</p>';
+  bindAdd();
+}
+document.querySelectorAll("#shopFilters .chip").forEach(function(c){c.addEventListener("click",function(){document.querySelectorAll("#shopFilters .chip").forEach(function(x){x.classList.remove("active")});c.classList.add("active");renderShop()})});
+// cart
+function allItems(){
+  var list=PRODUCTS.map(function(p){return {id:p.id,name:p.name,price:p.price}});
+  list.push({id:"bundle",name:"全部合購包（6 包＋所有模板）",price:1490});
+  return list;
+}
+function bindAdd(){
+  document.querySelectorAll("[data-add]").forEach(function(b){
+    b.onclick=function(){
+      var id=b.dataset.add;
+      if(id==="bundle"){ // bundle replaces singles
+        PRODUCTS.forEach(function(p){delete cart[p.id]});
+        cart["bundle"]=1; toast("已加入全部合購包");
+      } else {
+        if(cart["bundle"]){ toast("你已選合購包，內容已包含這一包"); return; }
+        if(cart[id]){ delete cart[id]; } else { cart[id]=1; toast("已加入購物清單"); }
+      }
+      updateCart(); renderShop();
+    };
+  });
+}
+function updateCart(){
+  var items=allItems().filter(function(i){return cart[i.id]});
+  var total=items.reduce(function(s,i){return s+i.price},0);
+  $("#cartCount").textContent=items.length;
+  $("#cartTotal").textContent="NT$"+total.toLocaleString();
+  if(!items.length){ $("#cartItems").innerHTML='<p style="color:var(--muted)">清單是空的，去商店挑幾包吧。</p>'; return; }
+  $("#cartItems").innerHTML=items.map(function(i){return '<div class="cart-item"><span>'+i.name+'<br><strong>NT$'+i.price+'</strong></span><button class="remove" data-remove="'+i.id+'">移除</button></div>'}).join("");
+  document.querySelectorAll("[data-remove]").forEach(function(b){b.onclick=function(){delete cart[b.dataset.remove];updateCart();renderShop();bindAdd();}});
+}
+$("#openCart").addEventListener("click",function(){$("#drawer").classList.add("open")});
+$("#closeCart").addEventListener("click",function(){$("#drawer").classList.remove("open")});
+$("#drawer").addEventListener("click",function(e){if(e.target===this) this.classList.remove("open")});
+$("#clearCart").addEventListener("click",function(){cart={};updateCart();renderShop();bindAdd();toast("已清空清單")});
+$("#copyOrder").addEventListener("click",function(){
+  var items=allItems().filter(function(i){return cart[i.id]});
+  if(!items.length){toast("清單是空的，先加入商品");return;}
+  var total=items.reduce(function(s,i){return s+i.price},0);
+  var lines=items.map(function(i,idx){return (idx+1)+". "+i.name+" — NT$"+i.price}).join("\n");
+  var msg="你好，我想購買以下提示詞包：\n"+lines+"\n合計：NT$"+total.toLocaleString()+"\n請告訴我付款方式與交付方式，謝謝！";
+  copyText(msg,"訂購訊息已複製，貼給賣家就能下單");
+});
+renderShop(); updateCart(); bindAdd();
+</script>
+</body>
+</html>
